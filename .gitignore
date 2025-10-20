@@ -30,6 +30,10 @@ Thumbs.db
 # Logs
 *.log
 
+# Jupyter Notebook
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
 # Test coverage
 .coverage
 htmlcov/
@@ -37,3 +41,7 @@ htmlcov/
 
 # uv
 .python-version.lock
+
+# Local documentation
+CHANGES_SUMMARY.md
+README_FIX.md

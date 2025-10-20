@@ -346,16 +346,15 @@ def route_supervisor(
 
 
 def should_continue(state: AgentState) -> Literal["supervisor", "end"]:
-    """Decide if conversation should continue after worker node."""
-    # Check exit conditions
-    if state.get("should_end"):
-        return "end"
+    """Decide if conversation should continue after worker node.
 
-    if state.get("turn_count", 0) >= settings.max_conversation_turns:
-        return "end"
-
-    # Continue back to supervisor
-    return "supervisor"
+    In request-response mode (notebook/HTTP), we end after each worker completes
+    so the user can provide the next message. Each user message triggers a new
+    invoke cycle: supervisor -> worker -> end.
+    """
+    # Always end after worker completes - wait for next user message
+    # This prevents infinite loops in request-response patterns
+    return "end"
 
 
 # =============================================================================
